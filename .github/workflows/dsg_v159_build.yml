@@ -1,0 +1,20 @@
+name: DSG V159 Build (Quota Bypass)
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install dependencies
+        run: npm install
+      - name: Build Android AAB (LOCAL - NO QUOTA)
+        run: eas build --platform android --profile production --local --non-interactive
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsg-v159-app
+          path: ./*.aab
